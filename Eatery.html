@@ -1,0 +1,158 @@
+ <!doctype html>
+ <html lang="en">
+ <head>
+	 <meta charset="utf-8" />
+	 <meta name="viewport" content="width=device-width,initial-scale=1" />
+	 <title>Porshay Eatery</title>
+	 <style>
+		 :root{--bg:#0f1724;--card:#0b1220;--accent:#ff6b35;--muted:#94a3b8}
+		 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,#071026 0%,var(--bg) 100%);color:#e6eef8}
+		 header{display:flex;justify-content:space-between;align-items:center;padding:18px 36px;position:sticky;top:0;backdrop-filter:blur(6px)}
+		 .logo{display:flex;gap:12px;align-items:center;font-weight:700}
+		 .logo .mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ff9b66);display:flex;align-items:center;justify-content:center;color:#0b1220;font-weight:800}
+		 nav a{color:var(--muted);text-decoration:none;margin-left:18px}
+		 .hero{display:grid;grid-template-columns:1fr 520px;gap:40px;align-items:center;padding:48px 36px}
+		 .hero .intro h1{font-size:clamp(28px,4vw,44px);margin:0 0 12px}
+		 .hero p{color:var(--muted);margin:0 0 24px}
+		 .cta{display:inline-flex;gap:10px}
+		 .btn{background:var(--accent);color:#081024;padding:12px 18px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+		 .floating-plate{background:linear-gradient(180deg,#f8f2ec, #fff5ee);height:420px;border-radius:28px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 30px 60px rgba(2,6,23,0.6)}
+		 /* Hovering effect */
+		 .plate{width:320px;height:320px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#ffeede);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.2,.9,.2,1),box-shadow .35s;transform:translateY(-6px)}
+		 .plate img{width:85%;border-radius:50%;display:block}
+		 .floating-plate:hover .plate{transform:translateY(-18px) rotate(-2deg);box-shadow:0 40px 90px rgba(255,107,53,0.18)}
+		 /* Menu grid */
+		 .menu{padding:28px 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+		 .item{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);display:flex;gap:12px;align-items:center;transition:transform .22s,box-shadow .22s;cursor:pointer}
+		 .item:hover{transform:translateY(-10px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+		 .item.selected{border-color:rgba(255,107,53,0.35);box-shadow:0 20px 40px rgba(255,107,53,0.18)}
+		 .order-summary{padding:28px 36px;margin:0 36px 36px;border-radius:18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05)}
+		 .order-summary h2{margin-top:0;color:var(--accent)}
+		 .order-summary p{margin:0 0 14px;color:var(--muted)}
+		 .order-summary ul{list-style:none;padding:0;margin:0}
+		 .order-summary li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:14px}
+		 .order-summary .order-total{margin-top:12px;font-weight:700;color:#fff}
+		 .order-summary .checkout{margin-top:18px;padding:12px 18px;border:none;border-radius:10px;background:rgba(255,107,53,0.95);color:#081024;cursor:pointer;font-weight:700}
+		 .item .thumb{width:72px;height:72px;border-radius:10px;overflow:hidden;flex:0 0 72px}
+		 .item img{width:100%;height:100%;object-fit:cover;display:block}
+		 .item .meta{flex:1}
+		 .item .meta h4{margin:0 0 6px;font-size:16px}
+		 .item .meta p{margin:0;color:var(--muted);font-size:13px}
+		 footer{padding:24px 36px;color:var(--muted);font-size:13px;text-align:center}
+		 @media(max-width:880px){.hero{grid-template-columns:1fr;gap:22px}.floating-plate{height:340px}}
+	 </style>
+ </head>
+ <body>
+	 <header>
+		 <div class="logo"><div class="mark">P</div><div>Porshay Eatery</div></div>
+		 <nav>
+			 <a href="#menu">Menu</a>
+			 <a href="#about">About</a>
+			 <a href="#contact">Contact</a>
+		 </nav>
+	 </header>
+	 <main>
+		 <section class="hero">
+			 <div class="intro">
+				 <h1>Food that hovers — fresh, fast, delightful.</h1>
+				 <p>Experience flavor with playful presentation. Tap a dish to reveal details and order.</p>
+				 <div class="cta"><button class="btn">Order Now</button><button class="btn" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)">View Menu</button></div>
+			 </div>
+				 <div class="floating-plate" aria-hidden>
+						 <div class="plate"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Jollof Rice"></div>
+				 </div>
+		 </section>
+
+		<section id="about" style="padding:28px 36px;max-width:900px;margin:0 auto;color:var(--muted)">
+			<h2 style="color:var(--accent);margin-top:0">About Ghanaian Cuisine</h2>
+			<p>Ghanaian cuisine relies on starchy staples—cassava, plantains, yams, maize, millet, and sorghum—that form the base for many soups, stews, and sauces. Proteins commonly include fish, goat, beef, and poultry. Flavors are built with tomatoes, onions, peppers, ginger, and indigenous spices for hearty, vibrant dishes.</p>
+			<p>At Porshay Eatery, we believe that every meal tells a story, and we invite you to be a part of ours. Born from a passion for bringing people together, our kitchen is where tradition meets a modern twist. We don’t just serve food; we curate experiences, using fresh, locally-sourced ingredients to create dishes that feel like home—but with a little extra magic. Whether you’re here for a quick bite or a long, lingering dinner, our goal is to make you feel like family the moment you walk through our doors. Come for the flavors, stay for the connection, and leave with a memory that keeps you coming back for more.</p>
+			<h3 style="color:#e6eef8;margin-bottom:6px">Popular dishes</h3>
+			<ul>
+				<li><strong>Fufu</strong> — pounded cassava and plantain, served with light, groundnut, or palm nut soups.</li>
+				<li><strong>Banku</strong> — fermented corn and cassava dough, often paired with grilled fish and shito.</li>
+				<li><strong>Kenkey</strong> — fermented corn dough steamed in husks, served with fried fish and pepper sauce.</li>
+			<li><strong>Jollof Rice</strong> — <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=80&q=80" alt="Jollof Rice" style="width:36px;height:36px;vertical-align:middle;border-radius:8px;margin:0 8px 0 4px"> one-pot tomato rice served with stewed or grilled meats.</li>
+				<li><strong>Waakye</strong> — rice and beans cooked together, commonly served with sides like shito and fried plantain.</li>
+				<li><strong>Red Red</strong> — black-eyed peas in red palm oil, served with fried ripe plantain.</li>
+			</ul>
+			<p style="font-size:13px;margin-top:12px">Sources: McCann, Stirring the Pot; Wikipedia — Ghanaian cuisine.</p>
+		</section>
+
+		 <section id="menu" class="menu">
+										 <article class="item"><div class="thumb"><img src="https://images.unsplash.com/photo-1630384678593-15cec2dd46a5?w=150&h=150&fit=crop" alt="Fufu"></div><div class="meta"><h4>Fufu</h4><p>Pounded plantain and cassava — ₵10</p></div></article>
+										 <article class="item"><div class="thumb"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=150&h=150&fit=crop" alt="Banku"></div><div class="meta"><h4>Banku</h4><p>Corn and cassava dough — ₵9</p></div></article>
+										 <article class="item"><div class="thumb"><img src="https://images.unsplash.com/photo-1571407766089-f92381e5d7af?w=150&h=150&fit=crop" alt="Kenkey"></div><div class="meta"><h4>Kenkey & Shito with Tilapia</h4><p>Steamed corn pudding with fish — ₵14</p></div></article>
+										 <article class="item"><div class="thumb"><img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=150&h=150&fit=crop" alt="Tuo Zaafi"></div><div class="meta"><h4>Tuo Zaafi</h4><p>Savory millet and corn blend — ₵11</p></div></article>
+										 <article class="item"><div class="thumb"><img src="https://images.unsplash.com/photo-1596040226971-4eebd2a4d4f0?w=150&h=150&fit=crop" alt="Omo Tuo"></div><div class="meta"><h4>Omo Tuo</h4><p>Rice balls in groundnut soup — ₵12</p></div></article>
+										 <article class="item"><div class="thumb"><img src="https://images.unsplash.com/photo-1568695041509-71cebfe33e26?w=150&h=150&fit=crop" alt="Kokonte"></div><div class="meta"><h4>Kokonte</h4><p>Cassava flour pudding — ₵8</p></div></article>
+										 <article class="item"><div class="thumb"><img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=150&h=150&fit=crop" alt="Waakye"></div><div class="meta"><h4>Waakye</h4><p>Rice and beans with spices — ₵9</p></div></article>
+										 <article class="item"><div class="thumb"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=150&h=150&fit=crop" alt="Jollof Rice"></div><div class="meta"><h4>Jollof Rice & Chicken</h4><p>Aromatic tomato rice with grilled chicken — ₵15</p></div></article>
+		 </section>
+	 </main>
+	 <footer id="contact">© Porshay Eatery • Adweso Market • (+233) 555-0123</footer>
+	 <script>
+		 document.addEventListener('DOMContentLoaded', function() {
+			 const orderList = document.getElementById('order-list');
+			 const orderNote = document.getElementById('order-note');
+			 const orderTotal = document.getElementById('order-total');
+			 const checkout = document.querySelector('.checkout');
+			 const items = Array.from(document.querySelectorAll('.item'));
+			 const selected = new Map();
+
+			 function updateOrder() {
+				 orderList.innerHTML = '';
+				 if (!selected.size) {
+					 orderNote.textContent = 'Tap a dish to add it to your order.';
+					 orderTotal.textContent = '';
+					 return;
+				 }
+				 let total = 0;
+				 selected.forEach((price, name) => {
+					 total += price;
+					 const li = document.createElement('li');
+					 li.textContent = name;
+					 const priceTag = document.createElement('span');
+					 priceTag.textContent = `₵${price.toFixed(2)}`;
+					 li.appendChild(priceTag);
+					 orderList.appendChild(li);
+				 });
+				 orderNote.textContent = `You have ${selected.size} item${selected.size === 1 ? '' : 's'} in your order.`;
+				 orderTotal.textContent = `Total: ₵${total.toFixed(2)}`;
+			 }
+
+			 items.forEach(item => {
+				 const name = item.dataset.name;
+				 const price = parseFloat(item.dataset.price);
+				 item.tabIndex = 0;
+				 item.addEventListener('click', function() {
+					 if (selected.has(name)) {
+						 selected.delete(name);
+						 item.classList.remove('selected');
+						 orderNote.textContent = `${name} removed from your order.`;
+					 } else {
+						 selected.set(name, price);
+						 item.classList.add('selected');
+						 orderNote.textContent = `${name} added to your order.`;
+					 }
+					 updateOrder();
+				 });
+				 item.addEventListener('keypress', function(event) {
+					 if (event.key === 'Enter' || event.key === ' ') {
+						 event.preventDefault();
+						 item.click();
+					 }
+				 });
+			 });
+
+			 checkout.addEventListener('click', function() {
+				 if (!selected.size) {
+					 orderNote.textContent = 'Your order is empty. Tap a dish to add items.';
+					 return;
+				 }
+				 orderNote.textContent = 'Thanks! Your order has been received and will be prepared soon.';
+			 });
+		 });
+	 </script>
+ </body>
+ </html>
